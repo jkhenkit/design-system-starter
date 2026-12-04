@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Agora — test du design system (HTML)</title>
+
+    <!-- 1. Remplacez @votre-pseudo/agora-ds par le nom de VOTRE package npm -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@votre-pseudo/agora-ds/dist/styles.css"
+    />
+
+    <!-- Mise en page de la démo. La « carte » deviendra un composant Card du design system au TP 3 :
+         en attendant, elle n'utilise que des tokens. -->
+    <style>
+      .page {
+        display: grid;
+        justify-items: start; /* les composants gardent leur taille naturelle */
+        gap: var(--ds-spacing-100);
+        max-width: 24rem;
+        margin: 0 auto;
+        padding: var(--ds-spacing-150) var(--ds-spacing-100);
+      }
+      .carte {
+        display: grid;
+        justify-self: stretch;
+        justify-items: start;
+        gap: var(--ds-spacing-075);
+        padding: var(--ds-spacing-100);
+        border: var(--ds-border-width-100) solid var(--ds-color-border-default);
+        border-radius: var(--ds-radius-150);
+        background: var(--ds-color-background-default);
+        box-shadow: var(--ds-shadow-100);
+      }
+      .carte__pied {
+        display: flex;
+        justify-self: stretch;
+        align-items: center;
+        justify-content: space-between;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <h1 class="ds-text ds-text--heading-lg ds-text--tone-brand">Agora</h1>
+        <p class="ds-text ds-text--body-md ds-text--tone-subtle">L'agenda des événements du campus</p>
+      </header>
+
+      <!-- 2. La carte d'événement, uniquement avec les classes du design system -->
+      <article class="carte">
+        <span class="ds-chip ds-chip--info">Nouveau</span>
+        <h2 class="ds-text ds-text--heading-sm ds-text--tone-default">
+          Conférence : les métiers du design system
+        </h2>
+        <p class="ds-text ds-text--body-sm ds-text--tone-subtle">Mer. 13 janv. · 10h00 · Amphi A</p>
+        <hr class="ds-divider ds-divider--default" />
+        <div class="carte__pied">
+          <span class="ds-chip ds-chip--neutral">Gratuit</span>
+          <button type="button" class="ds-button ds-button--primary ds-button--sm">S'inscrire</button>
+        </div>
+      </article>
+
+      <!-- 3. Testez le thème sombre -->
+      <button type="button" class="ds-button ds-button--tertiary ds-button--sm" id="theme">
+        Passer en thème sombre
+      </button>
+    </main>
+
+    <script>
+      const bouton = document.getElementById('theme');
+      bouton.addEventListener('click', () => {
+        const sombre = document.documentElement.dataset.theme !== 'dark';
+        document.documentElement.dataset.theme = sombre ? 'dark' : 'light';
+        bouton.textContent = sombre ? 'Passer en thème clair' : 'Passer en thème sombre';
+      });
+    </script>
+  </body>
+</html>

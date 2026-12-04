@@ -1,0 +1,45 @@
+# Agora — application de test du design system
+
+Une application minuscule pour vérifier que **votre design system publié sur npm** s'intègre bien
+dans un vrai projet. Choisissez **une** des deux variantes :
+
+| Variante | Pour qui ? | Ce qu'elle montre |
+| --- | --- | --- |
+| [`html/`](html/) | Aucune installation, un simple fichier | Le CSS du design system fonctionne seul, avec les classes `ds-…` |
+| [`react/`](react/) | Vite + React + TypeScript, le strict nécessaire | Les composants React s'installent et s'importent comme n'importe quelle librairie |
+
+Dans les deux cas, **remplacez `@votre-pseudo/agora-ds` par le nom de votre package**.
+
+## Variante HTML
+
+1. Ouvrez `html/index.html` et remplacez `@votre-pseudo/agora-ds` dans la balise `<link>`.
+2. Ouvrez le fichier dans votre navigateur (double-clic), ou servez le dossier :
+
+   ```bash
+   npx serve html
+   ```
+
+Le CSS est chargé depuis [jsDelivr](https://www.jsdelivr.com/), un CDN qui sert les fichiers de
+tous les packages npm publics. Juste après une publication, attendez quelques minutes ou précisez la
+version dans l'adresse (`…/agora-ds@0.1.0/dist/styles.css`).
+
+## Variante React
+
+```bash
+cd react
+npm install
+npm install @votre-pseudo/agora-ds   # votre package, depuis npm
+npm run dev
+```
+
+Puis remplacez `@votre-pseudo/agora-ds` dans `src/main.tsx` et `src/App.tsx`.
+
+Pour tester une nouvelle version de votre design system : `npm install @votre-pseudo/agora-ds@latest`.
+
+## Votre mission (TP 1, étape 8)
+
+Reproduisez la **carte d'événement** de la maquette Figma (page *Écrans*) en n'utilisant **que** votre
+design system. Si un style manque, ne l'écrivez pas dans l'application : notez-le, il ira dans le
+design system.
+
+Ajoutez une capture d'écran du résultat dans ce README.

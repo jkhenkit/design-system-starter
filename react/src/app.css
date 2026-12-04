@@ -1,0 +1,29 @@
+/* Mise en page de la démo uniquement, avec des tokens.
+   La « carte » deviendra un composant Card du design system au TP 3. */
+.page {
+  display: grid;
+  justify-items: start; /* les composants gardent leur taille naturelle */
+  gap: var(--ds-spacing-100);
+  max-width: 24rem;
+  margin: 0 auto;
+  padding: var(--ds-spacing-150) var(--ds-spacing-100);
+}
+
+.carte {
+  display: grid;
+  justify-self: stretch;
+  justify-items: start;
+  gap: var(--ds-spacing-075);
+  padding: var(--ds-spacing-100);
+  border: var(--ds-border-width-100) solid var(--ds-color-border-default);
+  border-radius: var(--ds-radius-150);
+  background: var(--ds-color-background-default);
+  box-shadow: var(--ds-shadow-100);
+}
+
+.carte__pied {
+  display: flex;
+  justify-self: stretch;
+  align-items: center;
+  justify-content: space-between;
+}
