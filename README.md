@@ -1,7 +1,20 @@
 # Agora — application de test du design system
 
 Une application minuscule pour vérifier que **votre design system publié sur npm** s'intègre bien
-dans un vrai projet. Choisissez **une** des deux variantes :
+dans un vrai projet.
+
+## Récupérer l'application
+
+1. Sur GitHub, cliquez sur **Use this template → Create a new repository** : nommez le dépôt
+   `agora-app`, en public, à votre nom.
+2. Clonez-le à côté de votre dossier `agora-ds`, pas dedans (une commande par ligne) :
+
+   ```bash
+   git clone https://github.com/<votre-compte>/agora-app.git
+   cd agora-app
+   ```
+
+Choisissez ensuite **une** des deux variantes :
 
 | Variante | Pour qui ? | Ce qu'elle montre |
 | --- | --- | --- |
@@ -28,11 +41,12 @@ version dans l'adresse (`…/agora-ds@0.1.0/dist/styles.css`).
 ```bash
 cd react
 npm install
-npm install @votre-pseudo/agora-ds   # votre package, depuis npm
+npm install @votre-pseudo/agora-ds
 npm run dev
 ```
 
-Puis remplacez `@votre-pseudo/agora-ds` dans `src/main.tsx` et `src/App.tsx`.
+La troisième commande installe **votre** package depuis npm : remplacez `@votre-pseudo/agora-ds` par
+son nom, ici et dans `src/main.tsx` et `src/App.tsx`.
 
 Pour tester une nouvelle version de votre design system : `npm install @votre-pseudo/agora-ds@latest`.
 
@@ -42,4 +56,29 @@ Reproduisez la **carte d'événement** de la maquette Figma (page *Écrans*) en 
 design system. Si un style manque, ne l'écrivez pas dans l'application : notez-le, il ira dans le
 design system.
 
-Ajoutez une capture d'écran du résultat dans ce README.
+## Captures et commits
+
+Chaque rendu attend une capture de l'application dans le dossier `captures/`, affichée dans ce README :
+
+| Rendu | Capture |
+| --- | --- |
+| TP 1 | `captures/tp1-carte.png` : la carte d'événement |
+| TP 2 | `captures/tp2-formulaire.png` : le formulaire d'inscription |
+| Projet final | `captures/agenda-mobile.png` et `captures/agenda-ordinateur.png` : la page Agenda |
+
+Ajoutez la capture à la fin de ce README :
+
+```markdown
+![La carte d'événement avec mon design system](captures/tp1-carte.png)
+```
+
+Puis enregistrez et envoyez votre travail :
+
+```bash
+git add .
+git commit -m "feat(app): reproduire la carte d'événement"
+git push
+```
+
+Chaque commande Git est expliquée dans le guide
+[Git et npm, pas à pas](https://github.com/jkhenkit/design-system-template/blob/main/docs/guide-git-npm.md).
