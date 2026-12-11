@@ -14,6 +14,8 @@ dans un vrai projet.
    cd agora-app
    ```
 
+3. Dans `LICENSE`, remplacez « Votre Nom » par votre nom.
+
 Choisissez ensuite **une** des deux variantes :
 
 | Variante | Pour qui ? | Ce qu'elle montre |
