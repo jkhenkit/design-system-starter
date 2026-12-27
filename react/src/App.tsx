@@ -1,10 +1,9 @@
 import { useState } from 'react';
 // 2. Les composants de VOTRE design system (remplacez le nom du package).
-import { Button, Chip, Divider, Text } from '@votre-pseudo/agora-ds';
+import { Button, Text } from '@votre-pseudo/agora-ds';
 
 export function App() {
   const [sombre, setSombre] = useState(false);
-  const [inscrit, setInscrit] = useState(false);
 
   const basculerTheme = () => {
     const suivant = !sombre;
@@ -21,22 +20,11 @@ export function App() {
         <Text tone="subtle">L'agenda des événements du campus</Text>
       </header>
 
-      {/* 3. La carte d'événement de la maquette, uniquement avec le design system */}
+      {/* 3. À vous : reproduisez ici la carte d'événement de la maquette (TP 1, étape 8),
+             uniquement avec vos composants : importez aussi Chip et Divider.
+             Les classes « carte » et « carte__pied » d'app.css la mettent déjà en page. */}
       <article className="carte">
-        <Chip status="info">Nouveau</Chip>
-        <Text as="h2" variant="heading-sm">
-          Conférence : les métiers du design system
-        </Text>
-        <Text variant="body-sm" tone="subtle">
-          Mer. 13 janv. · 10h00 · Amphi A
-        </Text>
-        <Divider />
-        <div className="carte__pied">
-          <Chip>Gratuit</Chip>
-          <Button size="sm" disabled={inscrit} onClick={() => setInscrit(true)}>
-            {inscrit ? 'Inscrit·e' : "S'inscrire"}
-          </Button>
-        </div>
+        <Text tone="subtle">Votre carte d'événement</Text>
       </article>
 
       <Button variant="tertiary" size="sm" onClick={basculerTheme}>

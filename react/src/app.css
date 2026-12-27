@@ -1,5 +1,5 @@
 /* Mise en page de la démo uniquement, avec des tokens.
-   La « carte » deviendra un composant Card du design system au TP 3. */
+   La « carte » deviendra un composant Card du design system au projet final. */
 .page {
   display: grid;
   justify-items: start; /* les composants gardent leur taille naturelle */
