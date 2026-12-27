@@ -55,7 +55,8 @@ Pour tester une nouvelle version de votre design system : `npm install @votre-ps
 ## Votre mission (TP 1, étape 8)
 
 Reproduisez la **carte d'événement** de la maquette Figma (page *Écrans*) en n'utilisant **que** votre
-design system. Si un style manque, ne l'écrivez pas dans l'application : notez-le, il ira dans le
+design system. Son emplacement vous attend dans `html/index.html` ou `react/src/App.tsx`, avec les
+classes `carte` et `carte__pied` pour sa mise en page. Si un style manque, ne l'écrivez pas dans l'application : notez-le, il ira dans le
 design system.
 
 ## Captures et commits
